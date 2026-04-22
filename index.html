@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pho Vy — Restaurace · Cheb</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C8392B;
+    --red-soft: #e8504040;
+    --cream: #F9F4EE;
+    --ink: #1A1410;
+    --warm-mid: #8C7B6E;
+    --warm-light: #D9CFC5;
+    --gold: #B8924A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(249,244,238,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--warm-light);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; letter-spacing: .06em;
+    color: var(--red);
+  }
+  .nav-logo span { color: var(--ink); font-style: italic; }
+  .nav-links { display: flex; gap: 2.4rem; }
+  .nav-links a {
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--warm-mid); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; right: -6vw; top: 50%; transform: translateY(-50%);
+    width: 52vw; height: 52vw; border-radius: 50%;
+    background: radial-gradient(circle, #e8504018 0%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero-text { max-width: 520px; }
+  .hero-eyebrow {
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--red); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--red);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    letter-spacing: -.01em;
+    margin-bottom: 1.6rem;
+  }
+  h1 em { color: var(--red); font-style: italic; }
+  .hero-sub {
+    color: var(--warm-mid); font-size: 1rem; line-height: 1.7;
+    margin-bottom: 2.4rem; max-width: 380px;
+  }
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .75rem 1.8rem;
+    font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+    transition: all .25s;
+  }
+  .btn-primary {
+    background: var(--red); color: #fff;
+  }
+  .btn-primary:hover { background: #a52d21; }
+  .btn-outline {
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--warm-light);
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  .hero-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .bowl-ring {
+    width: clamp(260px, 36vw, 460px); aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--warm-light);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: slowSpin 30s linear infinite;
+  }
+  @keyframes slowSpin {
+    to { transform: rotate(360deg); }
+  }
+  .bowl-ring::before {
+    content: '';
+    position: absolute; inset: 14px;
+    border-radius: 50%;
+    border: 1px dashed var(--warm-light);
+  }
+  .bowl-center {
+    animation: slowSpin 30s linear infinite reverse;
+    display: flex; flex-direction: column; align-items: center; gap: .6rem;
+    padding: 2.4rem;
+  }
+  .bowl-icon {
+    font-size: 6rem; line-height: 1;
+    filter: drop-shadow(0 8px 24px rgba(200,57,43,.18));
+  }
+  .bowl-tag {
+    font-size: .68rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--warm-mid); text-align: center;
+  }
+  /* Orbital dots */
+  .orb {
+    position: absolute; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--red); opacity: .5;
+  }
+  .orb:nth-child(1) { top: 8%; left: 50%; transform: translateX(-50%); }
+  .orb:nth-child(2) { bottom: 8%; left: 50%; transform: translateX(-50%); }
+  .orb:nth-child(3) { left: 8%; top: 50%; transform: translateY(-50%); }
+  .orb:nth-child(4) { right: 8%; top: 50%; transform: translateY(-50%); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--red); margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .7rem;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 22px; height: 1px; background: var(--red);
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px; background: var(--warm-light);
+    margin: 0 3rem;
+  }
+
+  /* ── INFO STRIP ── */
+  .info-strip {
+    background: var(--ink); color: var(--cream);
+    padding: 2rem 3rem;
+    display: flex; flex-wrap: wrap; gap: 2rem;
+    align-items: center; justify-content: space-between;
+  }
+  .info-item { display: flex; align-items: center; gap: .8rem; }
+  .info-icon { font-size: 1.2rem; }
+  .info-text strong {
+    display: block; font-size: .72rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: .1rem;
+  }
+  .info-text span { font-size: .88rem; color: var(--warm-light); }
+
+  /* ── MENU ── */
+  .menu-section { background: #fff; }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px; background: var(--warm-light);
+    margin-top: 3rem;
+    border: 1px solid var(--warm-light);
+  }
+  .menu-card {
+    background: #fff; padding: 2rem;
+    transition: background .2s;
+  }
+  .menu-card:hover { background: var(--cream); }
+  .menu-cat {
+    font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--red); margin-bottom: .6rem;
+  }
+  .menu-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; margin-bottom: .4rem;
+  }
+  .menu-desc { font-size: .84rem; color: var(--warm-mid); line-height: 1.6; }
+  .menu-price {
+    margin-top: 1rem; font-size: .78rem; letter-spacing: .06em;
+    color: var(--gold);
+  }
+
+  /* ── HOURS ── */
+  .hours-section { background: var(--cream); }
+  .hours-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 3rem; align-items: start;
+  }
+  .hours-table { border-collapse: collapse; width: 100%; }
+  .hours-table tr { border-bottom: 1px solid var(--warm-light); }
+  .hours-table tr:last-child { border-bottom: none; }
+  .hours-table td { padding: .85rem 0; font-size: .9rem; }
+  .hours-table td:first-child { color: var(--warm-mid); }
+  .hours-table td:last-child { text-align: right; color: var(--ink); }
+  .hours-table tr.today td { color: var(--red); font-weight: 500; }
+  .hours-note {
+    margin-top: 1.6rem; padding: 1.2rem 1.4rem;
+    border-left: 2px solid var(--red);
+    font-size: .84rem; color: var(--warm-mid); line-height: 1.6;
+  }
+  .map-placeholder {
+    background: var(--warm-light);
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: .8rem;
+    color: var(--warm-mid); font-size: .85rem; text-align: center;
+  }
+  .map-placeholder .pin { font-size: 2.4rem; }
+  .map-placeholder strong {
+    display: block; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; color: var(--ink); margin-bottom: .2rem;
+  }
+  .map-placeholder a {
+    font-size: .78rem; letter-spacing: .08em; color: var(--red);
+    text-decoration: none; text-transform: uppercase;
+    border-bottom: 1px solid var(--red); padding-bottom: 1px;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--ink); color: var(--cream); }
+  .reviews-section .section-label { color: var(--gold); }
+  .reviews-section .section-label::before { background: var(--gold); }
+  .reviews-section h2 { color: var(--cream); }
+  .reviews-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; background: #2a2118;
+    margin-top: 3rem;
+    border: 2px solid #2a2118;
+  }
+  .review-card {
+    background: var(--ink); padding: 2.4rem;
+  }
+  .review-stars { color: var(--gold); font-size: .9rem; letter-spacing: .1em; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic; line-height: 1.65;
+    margin: 1rem 0; color: var(--warm-light);
+  }
+  .review-meta {
+    font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--warm-mid);
+  }
+  .review-meta span { color: var(--gold); }
+
+  /* ── AMENITIES ── */
+  .amenities-section { background: #fff; }
+  .amenities-grid {
+    display: flex; flex-wrap: wrap; gap: .6rem;
+    margin-top: 2.4rem;
+  }
+  .tag {
+    padding: .45rem 1rem;
+    border: 1px solid var(--warm-light);
+    font-size: .76rem; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--warm-mid);
+    transition: all .2s;
+  }
+  .tag:hover { border-color: var(--red); color: var(--red); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: var(--cream);
+    padding: 3rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--red); margin-bottom: .4rem;
+  }
+  .footer-logo span { color: var(--cream); font-style: italic; }
+  .footer-sub {
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--warm-mid); margin-bottom: 2rem;
+  }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: .76rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--warm-mid); text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-copy {
+    margin-top: 2.4rem;
+    font-size: .72rem; color: #4a3e35;
+  }
+
+  /* ── PHONE CTA ── */
+  .phone-cta {
+    display: inline-flex; align-items: center; gap: .6rem;
+    margin-top: 1.6rem;
+    font-size: .82rem; letter-spacing: .08em;
+    color: var(--warm-mid); text-decoration: none;
+    transition: color .2s;
+  }
+  .phone-cta:hover { color: var(--red); }
+  .phone-cta::before { content: '☏'; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1.1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .info-strip { padding: 1.5rem; }
+    .hours-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Entry animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * {
+    animation: fadeUp .7s ease both;
+  }
+  .hero-text > *:nth-child(1) { animation-delay: .1s; }
+  .hero-text > *:nth-child(2) { animation-delay: .2s; }
+  .hero-text > *:nth-child(3) { animation-delay: .3s; }
+  .hero-text > *:nth-child(4) { animation-delay: .4s; }
+  .hero-visual { animation: fadeUp .9s .35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Pho<span>Vy</span></div>
+  <div class="nav-links">
+    <a href="#menu">Nabídka</a>
+    <a href="#hours">Otevírací doba</a>
+    <a href="#reviews">Recenze</a>
+    <a href="#contact">Kontakt</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Vietnamská restaurace · Cheb</div>
+    <h1>Pravá chuť<br><em>Vietnamu</em><br>ve vašem městě</h1>
+    <p class="hero-sub">Čerstvé suroviny, autentické recepty a vřelá atmosféra. Navštivte nás na náměstí Svobody a ochutnejte pravé Pho.</p>
+    <div class="btn-group">
+      <a href="tel:770621967" class="btn btn-primary">Rezervovat stůl</a>
+      <a href="#menu" class="btn btn-outline">Prohlédnout nabídku</a>
+    </div>
+    <a href="tel:770621967" class="phone-cta">770 621 967</a>
+  </div>
+  <div class="hero-visual">
+    <div class="bowl-ring">
+      <div class="orb"></div>
+      <div class="orb"></div>
+      <div class="orb"></div>
+      <div class="orb"></div>
+      <div class="bowl-center">
+        <div class="bowl-icon">🍜</div>
+        <div class="bowl-tag">Pho · Bún bò · Bánh mì</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="info-item">
+    <div class="info-icon">📍</div>
+    <div class="info-text">
+      <strong>Adresa</strong>
+      <span>Svobody 533/9, Cheb 2</span>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🕘</div>
+    <div class="info-text">
+      <strong>Dnes</strong>
+      <span>09:00 – 21:00</span>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">💳</div>
+    <div class="info-text">
+      <strong>Platba</strong>
+      <span>Hotovost i karta</span>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">💰</div>
+    <div class="info-text">
+      <strong>Cena / os.</strong>
+      <span>200 – 300 Kč</span>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">📶</div>
+    <div class="info-text">
+      <strong>Wi-Fi</strong>
+      <span>Zdarma</span>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-label">Jídelní lístek</div>
+  <h2>To nejlepší<br>z vietnamské kuchyně</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-cat">Polévka</div>
+      <div class="menu-name">Pho Bo</div>
+      <div class="menu-desc">Tradiční hovězí vývar s rýžovými nudlemi, bylinkami a hovězím masem. Připravováno dle originálního receptu.</div>
+      <div class="menu-price">od 130 Kč</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-cat">Polévka</div>
+      <div class="menu-name">Bún bò Huế</div>
+      <div class="menu-desc">Pikantní polévka z Huế s rýžovými nudlemi, vepřovým masem a charakteristickou chilli pastou.</div>
+      <div class="menu-price">od 135 Kč</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-cat">Polévka</div>
+      <div class="menu-name">Kokosová polévka</div>
+      <div class="menu-desc">Krémová polévka s kokosovým mlékem a kuřecím masem. Bohaté aroma, jemná chuť.</div>
+      <div class="menu-price">od 125 Kč</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-cat">Předkrm</div>
+      <div class="menu-name">Jarní závitky</div>
+      <div class="menu-desc">Křupavé závitky plněné zeleninou a masem, podávané s omáčkou nuoc cham.</div>
+      <div class="menu-price">od 80 Kč</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-cat">Nápoje</div>
+      <div class="menu-name">Vietnamská káva</div>
+      <div class="menu-desc">Silná překapávaná káva s kondenzovaným mlékem — horká nebo ledová. Cappuccino také v nabídce.</div>
+      <div class="menu-price">od 55 Kč</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-cat">Nápoje</div>
+      <div class="menu-name">Nápoje & Bar</div>
+      <div class="menu-desc">Čerstvé džusy, pivo, víno, koktejly a destilát. Kompletní bar pro každou příležitost.</div>
+      <div class="menu-price">od 45 Kč</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-label">Recenze hostů</div>
+  <h2>Co říkají<br>naši hosté</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Objednali jsme dvě různá jídla. Přišla během 10 minut, horká s čerstvou zeleninou. Obrovská porce s nádhernou chutí!"</div>
+      <div class="review-meta">Jonas Bösl · <span>Jídlo 5 · Servis 5 · Atmosféra 5</span> · 3 měsíce</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Dva cappuccina, dvě kokosové polévky s kuřecím masem a jarní závitky. Celkem 12,50 €. Velmi levné a velmi dobré!"</div>
+      <div class="review-meta">Niki Fordyce · <span>Jídlo 5 · Servis 5</span> · 2 roky</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS + MAP -->
+<section class="hours-section" id="hours">
+  <div class="section-label">Otevírací doba</div>
+  <h2>Kdy nás<br>najdete</h2>
+  <div class="hours-layout">
+    <div>
+      <table class="hours-table">
+        <tr><td>Pondělí</td><td>09:00 – 18:00</td></tr>
+        <tr class="today"><td>Úterý</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Středa</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Čtvrtek</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Pátek</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Sobota</td><td>09:00 – 21:00</td></tr>
+        <tr><td>Neděle</td><td>09:00 – 21:00</td></tr>
+      </table>
+      <div class="hours-note">
+        Rezervace jsou vítány. Zavolejte nám nebo přijďte osobně — rádi vám najdeme místo.
+        <br><br>
+        Restaurace se nachází v Hotel – Restaurant Monika.
+      </div>
+    </div>
+    <div class="map-placeholder" id="contact">
+      <div class="pin">📍</div>
+      <div>
+        <strong>Pho Vy Restaurace</strong>
+        Svobody 533/9, 350 02 Cheb 2<br>
+        Hotel – Restaurant Monika
+        <br><br>
+        <a href="https://maps.google.com/?q=Svobody+533/9+Cheb" target="_blank" rel="noopener">Otevřít v Mapách →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AMENITIES -->
+<section class="amenities-section">
+  <div class="section-label">Vybavenost</div>
+  <h2>Vše pro váš<br>komfort</h2>
+  <div class="amenities-grid">
+    <div class="tag">♿ Bezbariérový přístup</div>
+    <div class="tag">🚽 Bezbariérový WC</div>
+    <div class="tag">☀️ Terasa</div>
+    <div class="tag">📶 Bezplatné Wi-Fi</div>
+    <div class="tag">🍺 Bar</div>
+    <div class="tag">🚗 Bezkontaktní doručení</div>
+    <div class="tag">🛵 Donáška</div>
+    <div class="tag">🥡 Jídlo s sebou</div>
+    <div class="tag">🔥 Krb</div>
+    <div class="tag">📅 Catering</div>
+    <div class="tag">👨‍👩‍👧 Vhodné pro rodiny</div>
+    <div class="tag">👥 Velké skupiny</div>
+    <div class="tag">🌍 Pro turisty</div>
+    <div class="tag">📖 Rezervace stolu</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Pho<span>Vy</span></div>
+  <div class="footer-sub">Restaurace · Cheb</div>
+  <div class="footer-links">
+    <a href="#menu">Nabídka</a>
+    <a href="#hours">Otevírací doba</a>
+    <a href="#reviews">Recenze</a>
+    <a href="tel:770621967">770 621 967</a>
+  </div>
+  <div class="footer-copy">© 2025 Pho Vy Restaurace · Svobody 533/9, Cheb 2</div>
+</footer>
+
+<script>
+  // Highlight today
+  const days = ['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-table td:first-child').forEach(td => {
+    if (td.textContent.trim() === today) {
+      td.closest('tr').classList.add('today');
+    } else {
+      td.closest('tr').classList.remove('today');
+    }
+  });
+</script>
+</body>
+</html>
